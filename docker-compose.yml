@@ -1,0 +1,17 @@
+# docker compose up --build   →   http://localhost:3000
+# Не проверялось автором (нет Docker в среде разработки).
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env.local            # LLM_BASE_URL, LLM_API_KEY, LLM_MODEL, ...
+    environment:
+      DATABASE_URL: "file:/data/dev.db"
+    volumes:
+      - mico-data:/data
+    restart: unless-stopped
+
+volumes:
+  mico-data:

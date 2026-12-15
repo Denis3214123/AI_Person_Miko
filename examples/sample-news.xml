@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Пример RSS-ленты в том формате, который ждёт lib/news.ts. Данные выдуманы, ссылки example.com. -->
+<rss version="2.0">
+  <channel>
+    <title>Пример: новости Петербурга</title>
+    <item>
+      <title>В Петербурге открыли новый пешеходный мост через Мойку</title>
+      <link>https://example.com/news/bridge</link>
+      <pubDate>Wed, 09 Dec 2026 10:00:00 +0300</pubDate>
+    </item>
+    <item>
+      <title>На Петроградской стороне пройдёт фестиваль уличной музыки</title>
+      <link>https://example.com/news/festival</link>
+      <pubDate>Wed, 09 Dec 2026 11:30:00 +0300</pubDate>
+    </item>
+    <item>
+      <title>Синоптики обещают в выходные мокрый снег и ветер</title>
+      <link>https://example.com/news/weather</link>
+      <pubDate>Thu, 10 Dec 2026 08:15:00 +0300</pubDate>
+    </item>
+  </channel>
+</rss>

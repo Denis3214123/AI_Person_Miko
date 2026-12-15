@@ -1,0 +1,8 @@
+node_modules
+.next
+.git
+dev.db
+*.db
+.env*
+app/generated
+tests

@@ -1,0 +1,83 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+// 1. Сообщения чата
+model Message {
+  id        String   @id @default(cuid())
+  role      String   // "user" | "assistant"
+  content   String
+  createdAt DateTime @default(now())
+}
+
+// 2. Настроение персонажа (одна строка, id=1)
+model Mood {
+  id        Int      @id @default(1)
+  valence   Float    @default(0.2) // -1..1
+  energy    Float    @default(0.4) // -1..1
+  reason    String   @default("Спокойное утро")
+  updatedAt DateTime @updatedAt
+}
+
+// 3. История изменений настроения
+model MoodHistory {
+  id        String   @id @default(cuid())
+  valence   Float
+  energy    Float
+  reason    String
+  createdAt DateTime @default(now())
+}
+
+// 4. Память о пользователе
+model UserFact {
+  id        String   @id @default(cuid())
+  text      String   @unique
+  category  String   @default("general")
+  createdAt DateTime @default(now())
+}
+
+// 5. События жизни персонажа (вымысел)
+model LifeEvent {
+  id          String   @id @default(cuid())
+  title       String
+  description String
+  participants String  @default("") // "Лена", "Дима", "Аня"
+  tag         String   @default("neutral") // positive|neutral|negative
+  moodDeltaValence Float @default(0)
+  moodDeltaEnergy  Float @default(0)
+  createdAt   DateTime @default(now())
+}
+
+// 6. Новости города (кэш)
+model NewsItem {
+  id          String   @id @default(cuid())
+  title       String
+  link        String   @unique
+  source      String
+  publishedAt DateTime
+  fetchedAt   DateTime @default(now())
+}
+
+// 7. Адаптация (одна строка, id=1)
+model Adaptation {
+  id         Int      @id @default(1)
+  initiative Float    @default(0.4) // 0..1
+  formality  Float    @default(0)   // -1..1
+  topicWeights String @default("{\"кино\":1,\"музыка\":1,\"работа\":1,\"отношения\":1,\"новости\":1}")
+  updatedAt  DateTime @updatedAt
+}
+
+// 8. История изменений адаптации
+model AdaptationHistory {
+  id        String   @id @default(cuid())
+  field     String   // "initiative" | "formality" | "topicWeights"
+  oldValue  String
+  newValue  String
+  reason    String
+  createdAt DateTime @default(now())
+}
